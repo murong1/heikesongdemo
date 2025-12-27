@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>建筑图纸信息提取工具</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>建筑图纸信息提取工具</h1>
+            <p class="subtitle">使用 Gemini AI 自动识别建筑平面图中的房间信息</p>
+        </header>
+
+        <section class="api-key-section">
+            <h2>API 配置</h2>
+            <div class="api-key-input-group">
+                <input type="password" id="apiKey" placeholder="请输入您的 Gemini API Key">
+                <button id="saveApiKey" class="btn btn-primary">保存</button>
+            </div>
+            <p class="api-key-status" id="apiKeyStatus"></p>
+            <p class="warning">注意：API Key 仅存储在您的浏览器本地，不会上传到任何服务器</p>
+        </section>
+
+        <section class="upload-section">
+            <h2>上传图纸</h2>
+            <div id="dropZone" class="drop-zone">
+                <p>拖拽图片到此处，或点击下方按钮上传</p>
+                <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                <div class="button-group">
+                    <button id="uploadBtn" class="btn btn-secondary">选择图片</button>
+                    <button id="useDefaultImage" class="btn btn-info">使用默认示例</button>
+                </div>
+            </div>
+            <div id="imagePreviewContainer" class="image-preview-container" style="display: none;">
+                <h3>图片预览</h3>
+                <img id="imagePreview" alt="图片预览">
+            </div>
+        </section>
+
+        <section class="analyze-section">
+            <button id="analyzeBtn" class="btn btn-success" disabled>开始分析</button>
+        </section>
+
+        <div id="loading" class="loading" style="display: none;">
+            <div class="spinner"></div>
+            <p>正在分析图纸，请稍候...</p>
+        </div>
+
+        <div id="error" class="error" style="display: none;"></div>
+
+        <section id="resultsSection" class="results-section" style="display: none;">
+            <h2>分析结果</h2>
+
+            <div class="info-cards">
+                <div class="info-card">
+                    <h3>项目整体信息</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">总宽度：</span>
+                            <span id="totalWidth" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">总进深：</span>
+                            <span id="totalDepth" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">估算建筑面积：</span>
+                            <span id="grossArea" class="value">-</span>
+                        </div>
+                        <div class="info-item full-width">
+                            <span class="label">户型布局：</span>
+                            <span id="layoutType" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-card">
+                    <h3>墙体信息</h3>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="label">标准墙体厚度：</span>
+                            <span id="standardWall" class="value">-</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="label">隔墙厚度：</span>
+                            <span id="partitionWall" class="value">-</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <h3>房间详情</h3>
+                <table id="roomsTable">
+                    <thead>
+                        <tr>
+                            <th>房间ID</th>
+                            <th>中文名称</th>
+                            <th>英文名称</th>
+                            <th>轴线宽度(mm)</th>
+                            <th>轴线进深(mm)</th>
+                            <th>面积(㎡)</th>
+                            <th>位置</th>
+                        </tr>
+                    </thead>
+                    <tbody id="roomsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
